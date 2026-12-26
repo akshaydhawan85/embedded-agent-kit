@@ -1,0 +1,20 @@
+{
+  "name": "@embedded-agent-kit/demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Demo host: a support portal with an order lookup form and a refund request form, embedding <agent-chat>.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev:web": "vite",
+    "dev:server": "node --conditions=source --import tsx server/index.ts",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@embedded-agent-kit/component": "0.1.0",
+    "@embedded-agent-kit/protocol": "1.0.0",
+    "@embedded-agent-kit/server": "0.1.0"
+  }
+}

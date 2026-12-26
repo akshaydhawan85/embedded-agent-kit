@@ -1,0 +1,36 @@
+{
+  "name": "embedded-agent-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Embed an AI agent inside an existing web product: streaming chat, guarded page actions, and turns that survive dropped connections, restarts and multiple replicas.",
+  "license": "MIT",
+  "author": "Akshay Dhawan",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "packages/protocol",
+    "packages/server",
+    "packages/component",
+    "apps/demo"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build": "npm run build --workspaces --if-present",
+    "e2e": "node e2e/smoke.cjs",
+    "screenshot": "node e2e/smoke.cjs --screenshot docs/demo.png"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "jsdom": "^31.3.0",
+    "playwright": "1.63.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

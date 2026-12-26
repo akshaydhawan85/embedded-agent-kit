@@ -1,0 +1,33 @@
+{
+  "name": "@embedded-agent-kit/server",
+  "version": "0.1.0",
+  "description": "Node server for embedded agents: scoped sessions, fenced turn locks, replayable turn event logs, detached turns, idempotency, rate limits, and memory or Redis state.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "embedded-agent-server": "./dist/main.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@embedded-agent-kit/protocol": "1.0.0",
+    "express": "^5.3.0",
+    "ioredis": "^6.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6"
+  }
+}

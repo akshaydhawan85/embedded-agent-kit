@@ -1,0 +1,29 @@
+{
+  "name": "@embedded-agent-kit/component",
+  "version": "0.1.0",
+  "description": "<agent-chat> web component: Shadow DOM chat UI with streaming, automatic resume, and a page bridge that checks every agent page action against the host allowlist and the live DOM.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/agent-chat.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@embedded-agent-kit/protocol": "1.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0"
+  }
+}
