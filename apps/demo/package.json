@@ -15,6 +15,7 @@
   "dependencies": {
     "@embedded-agent-kit/component": "0.1.0",
     "@embedded-agent-kit/protocol": "1.0.0",
-    "@embedded-agent-kit/server": "0.1.0"
+    "@embedded-agent-kit/server": "0.1.0",
+    "zod": "^4.6.7"
   }
 }

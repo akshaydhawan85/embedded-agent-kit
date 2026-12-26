@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harbor Goods · Help Center</title>
+    <link rel="stylesheet" href="/src/site.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#/orders">Harbor Goods <span>Help Center</span></a>
+      <nav aria-label="Help topics">
+        <a href="#/orders" data-agent-id="nav-orders">Track an order</a>
+        <a href="#/refunds" data-agent-id="nav-refunds">Refunds</a>
+        <a href="#/shipping" data-agent-id="nav-shipping">Shipping</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="view-orders" class="view" aria-labelledby="orders-title">
+        <h1 id="orders-title">Track an order</h1>
+        <p class="lede">Enter your order number and the email you used at checkout.</p>
+        <form id="order-form" class="card" novalidate>
+          <label>
+            Order number
+            <input name="orderId" data-agent-id="order-id" placeholder="A1001" pattern="[A-Za-z][0-9]{4}" maxlength="5" required />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" data-agent-id="order-email" placeholder="you@example.com" autocomplete="email" required />
+          </label>
+          <button type="submit" data-agent-id="order-lookup-submit">Look up order</button>
+          <output id="order-result" class="result" data-agent-id="order-result" aria-live="polite"></output>
+        </form>
+      </section>
+
+      <section id="view-refunds" class="view" aria-labelledby="refunds-title" hidden>
+        <h1 id="refunds-title">Request a refund</h1>
+        <p class="lede">Refunds are accepted within 30 days of delivery.</p>
+        <form id="refund-form" class="card" novalidate>
+          <label>
+            Order number
+            <input name="orderId" data-agent-id="refund-order-id" placeholder="A1002" pattern="[A-Za-z][0-9]{4}" maxlength="5" required />
+          </label>
+          <label>
+            Reason
+            <select name="reason" data-agent-id="refund-reason" required>
+              <option value="">Choose a reason…</option>
+              <option value="damaged">Item arrived damaged</option>
+              <option value="wrong_item">Wrong item</option>
+              <option value="late">Arrived too late</option>
+              <option value="other">Something else</option>
+            </select>
+          </label>
+          <label>
+            Amount (USD)
+            <input name="amount" type="number" min="1" max="500" step="0.01" data-agent-id="refund-amount" placeholder="46.00" />
+          </label>
+          <label data-agent-id="refund-details" class="details">
+            Details
+            <textarea name="details" rows="3" data-agent-id="refund-notes" placeholder="What happened? Photos help."></textarea>
+          </label>
+          <label hidden>
+            Gift card number
+            <input name="giftCard" data-agent-id="refund-gift-card" />
+          </label>
+          <div class="row">
+            <button type="submit" data-agent-id="refund-submit">Submit refund request</button>
+            <button type="button" data-agent-id="refund-express" disabled title="Members only">Express refund</button>
+          </div>
+          <output id="refund-result" class="result" aria-live="polite"></output>
+        </form>
+      </section>
+
+      <section id="view-shipping" class="view" aria-labelledby="shipping-title" hidden>
+        <h1 id="shipping-title">Shipping</h1>
+        <div class="card prose">
+          <p>Orders ship within two business days. Standard delivery takes 3–5 business days.</p>
+          <p>You'll get a tracking link by email as soon as your parcel leaves our warehouse.</p>
+        </div>
+      </section>
+    </main>
+
+    <agent-chat endpoint="/agent" app-id="support-portal" heading="Harbor Goods assistant"></agent-chat>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
