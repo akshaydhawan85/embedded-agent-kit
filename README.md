@@ -104,7 +104,7 @@ sequenceDiagram
   S-->>B: seq 4, 5, 6
   B-->>C: SSE seq 4, 5, 6 (then live)
   B->>S: touch viewer (heartbeat)
-  Note over A: A stalls; lease expires
+  Note over A: A stalls, and its lease expires
   B->>S: next message: acquire lock(s) → fence 8
   B->>S: close turn t as aborted (lease_expired)
   A->>S: append(seq 7, fence 7)
